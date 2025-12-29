@@ -42,6 +42,36 @@ Necessary comments should explain **why**, not repeat **what** the code does.
 
 ---
 
+## User Development Plan Implementation Standards
+
+**WORKFLOW FOR HANDLING USER DEVELOPMENT REQUESTS**
+
+### 1. Plan Assessment
+
+When the user proposes a development plan:
+- Fully assess the workload and complexity
+- Provide feedback to the user about the plan's scope
+- The plan remains in a "pending review" state awaiting user approval
+
+### 2. Complexity Evaluation
+
+If the development plan is too complex to complete in one session or would benefit from a multi-step approach:
+- Inform the user of the recommendation to split into stages
+- Explain the rationale for staged implementation
+- Wait for user review and decision before proceeding
+
+### 3. TODO Creation (After Approval)
+
+Once the development plan is approved by the user:
+- Create a complete development plan TODO list
+- Each TODO item must be a **minimal completable unit**:
+  - Can be independently explained
+  - Can be independently tested
+  - Not bloated (single responsibility)
+- This structure facilitates user review and progress tracking
+
+---
+
 ## Project Overview
 
 This is a doubly-linked list implementation in C, transitioning from a generic template project. The implementation follows STM32 HAL coding conventions rigorously.
@@ -113,7 +143,7 @@ Header files use these sections:
 
 **Core Structures** ([linkedlist.h:33-44](linkedlist.h#L33-L44)):
 - `ListElement`: Doubly-linked node with `prev`, `next`, and `void *content`
-- `List`: Container with `first`, `end` pointers, `count`, and `size`
+- `List`: Container with `first`, `end` pointers, `count`, and `capacity`
 
 **Design Patterns**:
 - Generic storage via `void *content` - can hold any data type
